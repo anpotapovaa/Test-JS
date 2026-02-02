@@ -4,8 +4,8 @@ const questionContainer = document.getElementById('question-container');
 const answerButtons = document.getElementById('answer-buttons');
 const resultContainer = document.getElementById('result');
 
-let currentQuestionIndex = 0; //указывает на каком вопросе мы сейчас
-let score = 0;//считает правильные ответы
+let currentQuestionIndex = 0;
+let score = 0;
 
 const bestScoreDisplay = document.getElementById('best-score');
 const savedBest = localStorage.getItem('bestScore');
@@ -19,7 +19,7 @@ let timeLeft = 10;
 let timer;
 
 function startTimer() {
-    clearInterval(timer); // сбрасываем старый таймер, если он был
+    clearInterval(timer); 
     timeLeft = 10;
     document.getElementById("timer").textContent = `Осталось времени: ${timeLeft} сек`;
 
@@ -29,12 +29,12 @@ function startTimer() {
 
         if (timeLeft <= 0) {
             clearInterval(timer);
-            showAnswer(false); // считаем, что ответ неправильный
+            showAnswer(false);
         }
     }, 1000);
 }
 
-const questions = [ //сначала задаём вопросы, потом при помощи correct присваиваем значени true или false, в зависимости от правильности ответов.
+const questions = [ 
     {
         question: "Что такое переменная в JavaScript?",
         answers: [
@@ -101,7 +101,7 @@ const questions = [ //сначала задаём вопросы, потом п�
     }
 ];
 
-startBtn.addEventListener('click', startQuiz);//обработчики события на кнопке перезапуска и запуска
+startBtn.addEventListener('click', startQuiz);
 restartBtn.addEventListener('click', restartQuiz);
 
 function startQuiz() {
@@ -138,7 +138,7 @@ function clearAnswers() {
 }
 
 function selectAnswer(correct, selectedButton) {
-    clearInterval(timer); // Остановить таймер
+    clearInterval(timer);
 
     const buttons = answerButtons.querySelectorAll('button');
 
